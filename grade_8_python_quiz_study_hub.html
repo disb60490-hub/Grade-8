@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Computer Science — Python Interactive Study & Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              800: '#112240',
+              900: '#0a192f',
+              950: '#060f1d',
+            },
+            gold: {
+              400: '#e5c158',
+              500: '#d4af37',
+              600: '#b59224',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth card flip animation for flashcard mode */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Academic Header -->
+  <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Custom SVG School Shield Emblem -->
+        <div class="w-11 h-12 rounded-xl bg-navy-950 border border-gold-500/60 flex flex-col items-center justify-center shadow-inner shrink-0">
+          <span class="text-[9px] font-bold tracking-widest text-gold-400 uppercase">DELTA</span>
+          <span class="text-lg font-serif font-bold text-gold-500 leading-none mt-0.5">&delta;</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/30">
+              Grade 8 • Computer Science
+            </span>
+            <span class="text-xs text-slate-300 hidden sm:inline">Unit 2: Python Programming Basics</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
+            Python Worksheets Interactive Quiz &amp; Study Hub
+          </h1>
+        </div>
+      </div>
+
+      <!-- Live Score & Progress Summary Pill -->
+      <div class="flex items-center gap-3 bg-navy-800/90 border border-slate-700/80 px-4 py-2 rounded-2xl self-start md:self-auto">
+        <div class="text-right">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Current Score</div>
+          <div class="text-sm sm:text-base font-bold text-white">
+            <span id="score-correct" class="text-emerald-400">0</span>
+            <span class="text-slate-400">/</span>
+            <span id="score-attempted">0</span>
+            <span class="text-xs font-normal text-slate-400 ml-1">(<span id="score-percent">0</span>%)</span>
+          </div>
+        </div>
+        <div class="h-8 w-px bg-slate-700"></div>
+        <button onclick="resetProgress()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-700/70 hover:bg-slate-600 text-slate-200 transition active:scale-95" title="Clear all answers and start over">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div class="w-full bg-navy-950 h-1.5">
+      <div id="top-progress-bar" class="bg-gradient-to-r from-gold-500 to-emerald-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- Collapsible Interactive Python Turtle Sandbox -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <button onclick="toggleTurtleLab()" class="w-full px-5 py-4 flex items-center justify-between bg-gradient-to-r from-slate-900 to-navy-900 text-white hover:opacity-95 transition text-left">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg">🐢</span>
+          <div>
+            <h2 class="font-bold text-sm sm:text-base flex items-center gap-2">
+              Interactive Python Turtle Playground
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Hands-On Lab</span>
+            </h2>
+            <p class="text-xs text-slate-300">Test <code class="font-mono text-gold-400">left(90)</code>, <code class="font-mono text-gold-400">circle()</code>, <code class="font-mono text-gold-400">pencolor()</code>, <code class="font-mono text-gold-400">hideturtle()</code> &amp; loops visually!</p>
+          </div>
+        </div>
+        <span id="turtle-lab-chevron" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/10 text-gold-400">
+          Open Lab ▼
+        </span>
+      </button>
+
+      <div id="turtle-lab-body" class="hidden p-5 border-t border-slate-200 bg-slate-50/70">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Canvas Box -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-slate-200 p-2 shadow-inner relative">
+            <div class="absolute top-3 left-3 bg-slate-900/80 text-white text-[11px] font-mono px-2.5 py-1 rounded-lg backdrop-blur-sm">
+              Turtle Graphics Window
+            </div>
+            <div id="turtle-status-badge" class="absolute top-3 right-3 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-mono px-2.5 py-1 rounded-lg">
+              Visible • Pen: #0a192f
+            </div>
+            <canvas id="turtle-canvas" class="w-full h-64 rounded-xl bg-white block"></canvas>
+          </div>
+
+          <!-- Controls & Live Code Log -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Click a Python Command to Run:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="runTurtleCmd('forward')" class="p-2.5 rounded-xl bg-white hover:bg-navy-900 hover:text-white border border-slate-200 font-mono text-xs font-semibold shadow-sm transition text-left">
+                t.forward(50)
+              </button>
+              <button onclick="runTurtleCmd('left')" class="p-2.5 rounded-xl bg-white hover:bg-navy-900 hover:text-white border border-slate-200 font-mono text-xs font-semibold shadow-sm transition text-left">
+                t.left(90)
+              </button>
+              <button onclick="runTurtleCmd('circle')" class="p-2.5 rounded-xl bg-white hover:bg-navy-900 hover:text-white border border-slate-200 font-mono text-xs font-semibold shadow-sm transition text-left">
+                t.circle(35)
+              </button>
+              <button onclick="runTurtleCmd('square')" class="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-900 border border-indigo-200 font-mono text-xs font-semibold shadow-sm transition text-left">
+                for i in range(4): ◼
+              </button>
+              <button onclick="runTurtleCmd('pencolor')" class="p-2.5 rounded-xl bg-white hover:bg-navy-900 hover:text-white border border-slate-200 font-mono text-xs font-semibold shadow-sm transition text-left">
+                t.pencolor(next)
+              </button>
+              <button onclick="runTurtleCmd('toggleTurtle')" class="p-2.5 rounded-xl bg-white hover:bg-navy-900 hover:text-white border border-slate-200 font-mono text-xs font-semibold shadow-sm transition text-left">
+                hide / showturtle()
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <div id="turtle-last-cmd" class="text-xs font-mono text-slate-600 bg-slate-200/70 px-3 py-1.5 rounded-lg truncate max-w-[72%]">
+                # Ready: import turtle
+              </div>
+              <button onclick="resetTurtleCanvas()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+                Clear Screen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Bar: Worksheet Filter & Study Mode Switcher -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Worksheet Filter Tabs -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Select Worksheet / Question Set</label>
+          <div class="flex flex-wrap gap-2" id="filter-buttons">
+            <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm">
+              All Questions (30)
+            </button>
+            <button data-filter="unique" onclick="setFilter('unique')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Unique Only (21)
+            </button>
+            <button data-filter="ws8" onclick="setFilter('ws8')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Worksheet 8: Turtle (10)
+            </button>
+            <button data-filter="ws9" onclick="setFilter('ws9')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Worksheet 9: Drawing (10)
+            </button>
+            <button data-filter="ws10" onclick="setFilter('ws10')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Worksheet 10: APIs &amp; JSON (10)
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Switcher & Quick Study Tools -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-2 lg:pt-5 border-t lg:border-t-0 border-slate-100">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="mode-quiz-btn" onclick="setMode('quiz')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition">
+              Practice Quiz
+            </button>
+            <button id="mode-flashcard-btn" onclick="setMode('flashcard')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition">
+              Flashcards
+            </button>
+          </div>
+
+          <button id="reveal-all-btn" onclick="toggleRevealAll()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+            Show Answer Key
+          </button>
+
+          <button id="retry-wrong-btn" onclick="retryIncorrect()" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+            Retry Missed (<span id="missed-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Context Banner for Active Worksheet -->
+      <div id="worksheet-meta-banner" class="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+        <div id="worksheet-meta-text">
+          Showing all <strong>30 questions</strong> across Worksheets 8, 9, and 10 (includes 9 repeated Turtle questions across Worksheets 8 &amp; 9).
+        </div>
+        <div class="font-mono text-[11px] text-slate-500 shrink-0" id="visible-count-badge">
+          30 items displayed
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz View Container -->
+    <section id="quiz-container" class="space-y-4">
+      <!-- Cards dynamically rendered here -->
+    </section>
+
+    <!-- Flashcard View Container -->
+    <section id="flashcard-container" class="hidden max-w-2xl mx-auto space-y-5 py-2">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <span id="fc-counter">Card 1 of 30</span>
+        <span id="fc-worksheet-tag" class="px-2.5 py-1 rounded-full bg-navy-900 text-gold-400">Worksheet 8</span>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none">
+        <div id="fc-inner" class="relative w-full min-h-[290px] transform-style-3d">
+          <!-- Front -->
+          <div class="backface-hidden absolute inset-0 bg-white rounded-3xl border-2 border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Question</span>
+              <span class="text-xs text-indigo-600 font-medium bg-indigo-50 px-2.5 py-1 rounded-lg">Click card to flip ↻</span>
+            </div>
+            <div id="fc-front-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed my-4">
+              Question text...
+            </div>
+            <div id="fc-front-options" class="text-xs sm:text-sm text-slate-500 font-medium space-y-1">
+              Options...
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-navy-900 text-white rounded-3xl border-2 border-gold-500 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Correct Answer</span>
+              <span class="text-xs text-slate-300 bg-white/10 px-2.5 py-1 rounded-lg">Click to flip back ↺</span>
+            </div>
+            <div class="my-4 space-y-3">
+              <div id="fc-back-answer" class="text-xl sm:text-2xl font-extrabold text-emerald-400">
+                Answer
+              </div>
+              <p id="fc-back-explanation" class="text-sm text-slate-200 leading-relaxed bg-white/5 p-3.5 rounded-2xl border border-white/10">
+                Explanation...
+              </p>
+            </div>
+            <div class="text-[11px] text-slate-400 font-mono">
+              Grade 8 Computer Science • Python Study Deck
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Navigation -->
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="prevFlashcard()" class="flex-1 py-3 px-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 font-semibold text-sm text-slate-700 shadow-sm transition active:scale-95">
+          ← Previous
+        </button>
+        <button onclick="flipFlashcard()" class="py-3 px-5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-sm transition active:scale-95">
+          Flip Card
+        </button>
+        <button onclick="nextFlashcard()" class="flex-1 py-3 px-4 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-sm transition active:scale-95">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- Completion Summary Banner (appears when all visible questions are answered) -->
+    <section id="completion-banner" class="hidden bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border-2 border-gold-500/60 shadow-xl text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gold-500/20 border border-gold-400 text-3xl">
+        🏆
+      </div>
+      <h3 class="text-2xl font-extrabold tracking-tight">Section Complete!</h3>
+      <p id="completion-summary-text" class="text-slate-200 max-w-xl mx-auto text-sm sm:text-base">
+        You completed all questions in this view.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button onclick="retryIncorrect()" id="banner-retry-btn" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm transition">
+          Practice Missed Questions
+        </button>
+        <button onclick="resetProgress()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition">
+          Restart Full Quiz
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      Delta International School • Grade 8 Computer Science (Python: Turtle Graphics, Loops, Libraries &amp; APIs) • Interactive Study Resource
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Complete dataset of all 30 questions from Worksheets 8, 9, and 10.
+     * Each item records its exact worksheet metadata, question number, options,
+     * official worksheet answer key index, deduplication key, and student-friendly explanation.
+     */
+    const QUESTIONS = [
+      // ================= WORKSHEET 8 (Unit 2, Lesson 3 / Turtle Graphics) =================
+      {
+        id: 'ws8-q1',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Graphics',
+        qNum: 1,
+        uniqueKey: 'turtle-module-shapes',
+        question: 'The turtle module in Python can be used to create graphical shapes and patterns.',
+        options: ['True', 'False'],
+        optionLetters: ['A', 'B'],
+        correctIndex: 0,
+        explanation: 'True! Python’s built-in turtle module provides an on-screen pen (the turtle) that moves around a canvas to draw geometric shapes, lines, and patterns.'
+      },
+      {
+        id: 'ws8-q2',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Graphics',
+        qNum: 2,
+        uniqueKey: 'hideturtle-permanent',
+        question: 'The "hideturtle()" function removes the turtle from the screen permanently.',
+        options: ['True', 'False'],
+        optionLetters: ['A', 'B'],
+        correctIndex: 1,
+        explanation: 'False! hideturtle() only makes the turtle cursor invisible temporarily while continuing to draw. You can bring it back anytime using showturtle().'
+      },
+      {
+        id: 'ws8-q3',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Graphics',
+        qNum: 3,
+        uniqueKey: 'circle-any-radius',
+        question: 'The "circle()" function can be used to draw a circle of any radius.',
+        options: ['True', 'False'],
+        optionLetters: ['A', 'B'],
+        correctIndex: 0,
+        explanation: 'True! Passing a number inside circle(radius) draws a circle with that exact radius in pixels (for example, turtle.circle(50)).'
+      },
+      {
+        id: 'ws8-q4',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Loops',
+        qNum: 4,
+        uniqueKey: 'loops-repeat-shapes',
+        question: 'Using loops allows you to repeatedly draw shapes without rewriting the same code multiple times.',
+        options: ['True', 'False'],
+        optionLetters: ['A', 'B'],
+        correctIndex: 0,
+        explanation: 'True! Loops (like "for" loops) repeat drawing instructions cleanly, avoiding repetitive copy-pasted code.'
+      },
+      {
+        id: 'ws8-q5',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Loops',
+        qNum: 5,
+        uniqueKey: 'square-for-loop-4',
+        question: 'You can draw a square using a "for" loop that runs four times.',
+        options: ['True', 'False'],
+        optionLetters: ['A', 'B'],
+        correctIndex: 0,
+        explanation: 'True! A square has 4 equal sides and 4 right angles (90°), so repeating forward(size) and left(90) or right(90) 4 times draws a complete square.'
+      },
+      {
+        id: 'ws8-q6',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Appearance',
+        qNum: 6,
+        uniqueKey: 'shapesize-thickness',
+        question: 'The "shapesize()" function changes the thickness of the line drawn by the turtle.',
+        options: ['True', 'False'],
+        optionLetters: ['A', 'B'],
+        correctIndex: 1,
+        explanation: 'False! shapesize() stretches or resizes the turtle cursor icon itself. To change the drawn line thickness, you use pensize() or width().'
+      },
+      {
+        id: 'ws8-q7',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Appearance',
+        qNum: 7,
+        uniqueKey: 'shape-function-purpose',
+        question: 'What does the "shape()" function do?',
+        options: [
+          "It changes the turtle's color.",
+          'It sets the size of the turtle.',
+          "It changes the turtle's shape.",
+          'It moves the turtle in a circular path.'
+        ],
+        optionLetters: ['A', 'B', 'C', 'D'],
+        correctIndex: 2,
+        explanation: 'shape() changes the visual icon of the turtle pointer (e.g., "turtle", "arrow", "circle", "square", "triangle", or "classic").'
+      },
+      {
+        id: 'ws8-q8',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Window Control',
+        qNum: 8,
+        uniqueKey: 'window-open-key',
+        question: 'Which function keeps the turtle graphics window open until you press a key?',
+        options: [
+          'turtle.done()',
+          'input()',
+          'close_window()',
+          'exit_on_key()'
+        ],
+        optionLetters: ['A', 'B', 'C', 'D'],
+        correctIndex: 0,
+        explanation: 'Worksheet 8 Key: A. turtle.done() keeps the Turtle GUI event loop running so the window stays open after drawing finishes. (Note: Worksheet 9’s answer key lists b. input() when waiting for a console key press.)'
+      },
+      {
+        id: 'ws8-q9',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Movement',
+        qNum: 9,
+        uniqueKey: 'left-90-command',
+        question: 'What happens when you use the "left(90)" command?',
+        options: [
+          'The turtle rotates to the right by 90 degrees.',
+          'The turtle moves forward by 90 units.',
+          'The turtle rotates to the left by 90 degrees.',
+          'The turtle resets its position.'
+        ],
+        optionLetters: ['A', 'B', 'C', 'D'],
+        correctIndex: 2,
+        explanation: 'left(90) turns the turtle counterclockwise (to its left) by 90 degrees in place without moving forward.'
+      },
+      {
+        id: 'ws8-q10',
+        worksheet: 'ws8',
+        worksheetLabel: 'Worksheet 8',
+        topic: 'Turtle Pen Style',
+        qNum: 10,
+        uniqueKey: 'pencolor-purpose',
+        question: 'What is the purpose of the "pencolor()" function?',
+        options: [
+          'It changes the size of the turtle.',
+          'It changes the color of the lines drawn by the turtle.',
+          'It hides the turtle.',
+          'It sets the background color of the canvas.'
+        ],
+        optionLetters: ['A', 'B', 'C', 'D'],
+        correctIndex: 1,
+        explanation: 'pencolor() sets the ink color of the trail drawn as the turtle moves (e.g., pencolor("blue")). Background color uses bgcolor().'
+      },
+
+      // ================= WORKSHEET 9 (Unit 2, Lesson: Drawing with Python) =================
+      {
+        id: 'ws9-q1',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 1,
+        uniqueKey: 'turtle-module-shapes',
+        question: 'The turtle module in Python can be used to create graphical shapes and patterns.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! Python’s turtle library allows you to draw geometric shapes, lines, and intricate patterns.'
+      },
+      {
+        id: 'ws9-q2',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 2,
+        uniqueKey: 'hideturtle-permanent',
+        question: 'The "hideturtle()" function removes the turtle from the screen permanently.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 1,
+        explanation: 'False! hideturtle() only hides the turtle cursor temporarily; calling showturtle() makes it visible again.'
+      },
+      {
+        id: 'ws9-q3',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 3,
+        uniqueKey: 'shape-function-purpose',
+        question: 'What does the "shape()" function do?',
+        options: [
+          "It changes the turtle's color.",
+          'It sets the size of the turtle.',
+          "It changes the turtle's shape.",
+          'It moves the turtle in a circular path.'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 2,
+        explanation: 'shape() updates the cursor appearance (such as "turtle", "arrow", "circle", or "square").'
+      },
+      {
+        id: 'ws9-q4',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 4,
+        uniqueKey: 'square-for-loop-4',
+        question: 'You can draw a square using a "for" loop that runs four times.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! Repeating forward(length) and left(90) 4 times inside a for loop draws all four sides of a square.'
+      },
+      {
+        id: 'ws9-q5',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 5,
+        uniqueKey: 'shapesize-thickness',
+        question: 'The "shapesize()" function changes the thickness of the line drawn by the turtle.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 1,
+        explanation: 'False! shapesize() changes the size of the turtle pointer itself, whereas pensize() changes the line thickness.'
+      },
+      {
+        id: 'ws9-q6',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 6,
+        uniqueKey: 'circle-any-radius',
+        question: 'The "circle()" function can be used to draw a circle of any radius.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! You pass the desired radius as an argument, e.g., circle(60).'
+      },
+      {
+        id: 'ws9-q7',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 7,
+        uniqueKey: 'loops-repeat-shapes',
+        question: 'Using loops allows you to repeatedly draw shapes without rewriting the same code multiple times.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! Loops make code shorter, cleaner, and easier to maintain when drawing repeated shapes.'
+      },
+      {
+        id: 'ws9-q8',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 8,
+        uniqueKey: 'pencolor-purpose',
+        question: 'What is the purpose of the "pencolor()" function?',
+        options: [
+          'It changes the size of the turtle.',
+          'It changes the color of the lines drawn by the turtle.',
+          'It hides the turtle.',
+          'It sets the background color of the canvas.'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 1,
+        explanation: 'pencolor() sets the color of the pen line drawn by the turtle.'
+      },
+      {
+        id: 'ws9-q9',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 9,
+        uniqueKey: 'left-90-command',
+        question: 'What happens when you use the "left(90)" command?',
+        options: [
+          'The turtle rotates to the right by 90 degrees.',
+          'The turtle moves forward by 90 units.',
+          'The turtle rotates to the left by 90 degrees.',
+          'The turtle resets its position.'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 2,
+        explanation: 'left(90) turns the turtle 90 degrees to the left (counterclockwise).'
+      },
+      {
+        id: 'ws9-q10',
+        worksheet: 'ws9',
+        worksheetLabel: 'Worksheet 9',
+        topic: 'Drawing with Python',
+        qNum: 10,
+        uniqueKey: 'window-open-key-ws9',
+        question: 'Which function keeps the turtle graphics window open until you press a key?',
+        options: [
+          'turtle.done()',
+          'input()',
+          'close_window()',
+          'exit_on_key()'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 1,
+        explanation: 'Worksheet 9 Answer Key specifies: b. input() — placing input() at the end of a script pauses execution until you press Enter in the terminal, keeping the window open! (In Worksheet 8’s key, turtle.done() is marked correct because it runs the GUI event loop.)'
+      },
+
+      // ================= WORKSHEET 10 (Unit 2, Lesson 5: Libraries and APIs) =================
+      {
+        id: 'ws10-q1',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 1,
+        uniqueKey: 'apis-interact-web-services',
+        question: 'APIs allow programs to interact with web services without you needing to understand their inner workings.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! An API acts as a clean interface/messenger so your code can request data or services without needing to know how the server is built internally.'
+      },
+      {
+        id: 'ws10-q2',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 2,
+        uniqueKey: 'apis-use-http',
+        question: 'APIs use HTTP to allow applications to send requests and receive data from each other.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! Web APIs commonly communicate over HTTP/HTTPS using standard methods like GET and POST.'
+      },
+      {
+        id: 'ws10-q3',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 3,
+        uniqueKey: 'json-structured-data',
+        question: 'JSON is a data format that APIs often use to send structured data.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! JSON (JavaScript Object Notation) organizes data into lightweight key-value pairs that Python can easily convert into dictionaries.'
+      },
+      {
+        id: 'ws10-q4',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 4,
+        uniqueKey: 'libraries-prewritten-code',
+        question: 'Libraries are collections of pre-written code that you can use in your programs to perform specific tasks.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! Python libraries (like turtle, math, random, or requests) give you reusable functions so you don’t have to write everything from scratch.'
+      },
+      {
+        id: 'ws10-q5',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 5,
+        uniqueKey: 'http-200-ok',
+        question: 'The response code "200 OK" means that a request to an API was successful.',
+        options: ['True', 'False'],
+        optionLetters: ['a', 'b'],
+        correctIndex: 0,
+        explanation: 'True! HTTP status code 200 OK indicates the server received, understood, and successfully processed the request.'
+      },
+      {
+        id: 'ws10-q6',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 6,
+        uniqueKey: 'api-acronym',
+        question: 'An API, or __________, allows programs to interact with web services.',
+        options: [
+          'JSON',
+          '404',
+          'requests',
+          'Application Programming Interface'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 3,
+        explanation: 'API stands for Application Programming Interface.'
+      },
+      {
+        id: 'ws10-q7',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 7,
+        uniqueKey: 'http-get-method',
+        question: 'The __________ method is used to retrieve data from an API.',
+        options: [
+          'JSON',
+          '404',
+          'requests',
+          'GET'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 3,
+        explanation: 'The HTTP GET method requests and retrieves data from a specified API endpoint.'
+      },
+      {
+        id: 'ws10-q8',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 8,
+        uniqueKey: 'json-response-format',
+        question: 'The format commonly used to structure data in API responses is __________',
+        options: [
+          'JSON',
+          '404',
+          'requests',
+          'GET'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 0,
+        explanation: 'JSON is the standard lightweight format used to structure data returned by modern web APIs.'
+      },
+      {
+        id: 'ws10-q9',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 9,
+        uniqueKey: 'python-requests-library',
+        question: 'To send requests to an API in Python, you can use the __________ library.',
+        options: [
+          'JSON',
+          '404',
+          'requests',
+          'GET'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 2,
+        explanation: 'In Python, the popular "requests" library (e.g., requests.get(url)) makes sending HTTP API requests simple.'
+      },
+      {
+        id: 'ws10-q10',
+        worksheet: 'ws10',
+        worksheetLabel: 'Worksheet 10',
+        topic: 'Libraries & APIs',
+        qNum: 10,
+        uniqueKey: 'http-404-not-found',
+        question: 'The HTTP response code __________ means that the requested resource was not found.',
+        options: [
+          'JSON',
+          '404',
+          'requests',
+          'GET'
+        ],
+        optionLetters: ['a', 'b', 'c', 'd'],
+        correctIndex: 1,
+        explanation: 'HTTP 404 (Not Found) means the server could not find the requested URL or API resource.'
+      }
+    ];
+
+    // Application State
+    let state = {
+      filter: 'all',          // 'all' | 'unique' | 'ws8' | 'ws9' | 'ws10' | 'missed'
+      mode: 'quiz',           // 'quiz' | 'flashcard'
+      revealAll: false,
+      userAnswers: {},        // { [questionId]: selectedIndex }
+      fcIndex: 0,
+      fcFlipped: false
+    };
+
+    // Load saved progress from localStorage if available
+    try {
+      const saved = localStorage.getItem('grade8_python_quiz_state_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          state.userAnswers = parsed.userAnswers || {};
+        }
+      }
+    } catch (e) {
+      // Ignore storage errors in restricted environments
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('grade8_python_quiz_state_v1', JSON.stringify({
+          userAnswers: state.userAnswers
+        }));
+      } catch (e) {}
+    }
+
+    // Compute filtered questions based on current filter
+    function getFilteredQuestions() {
+      if (state.filter === 'all') {
+        return QUESTIONS;
+      }
+      if (state.filter === 'unique') {
+        const seen = new Set();
+        return QUESTIONS.filter(q => {
+          if (seen.has(q.uniqueKey)) return false;
+          seen.add(q.uniqueKey);
+          return true;
+        });
+      }
+      if (state.filter === 'missed') {
+        return QUESTIONS.filter(q => {
+          const ans = state.userAnswers[q.id];
+          return ans !== undefined && ans !== q.correctIndex;
+        });
+      }
+      return QUESTIONS.filter(q => q.worksheet === state.filter);
+    }
+
+    // Update top score metrics & progress bar
+    function updateScoreboard() {
+      const visible = getFilteredQuestions();
+      let correct = 0;
+      let attempted = 0;
+      let totalMissed = 0;
+
+      QUESTIONS.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans !== undefined && ans !== q.correctIndex) {
+          totalMissed++;
+        }
+      });
+
+      visible.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans !== undefined) {
+          attempted++;
+          if (ans === q.correctIndex) correct++;
+        }
+      });
+
+      const pct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const completionPct = visible.length > 0 ? Math.round((attempted / visible.length) * 100) : 0;
+
+      document.getElementById('score-correct').textContent = correct;
+      document.getElementById('score-attempted').textContent = attempted;
+      document.getElementById('score-percent').textContent = pct;
+      document.getElementById('top-progress-bar').style.width = `${completionPct}%`;
+
+      // Retry missed button visibility
+      const retryBtn = document.getElementById('retry-wrong-btn');
+      const missedCountSpan = document.getElementById('missed-count');
+      if (totalMissed > 0) {
+        retryBtn.classList.remove('hidden');
+        missedCountSpan.textContent = totalMissed;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      // Completion banner
+      const banner = document.getElementById('completion-banner');
+      if (visible.length > 0 && attempted === visible.length && state.mode === 'quiz') {
+        banner.classList.remove('hidden');
+        document.getElementById('completion-summary-text').innerHTML =
+          `You scored <strong class="text-emerald-400">${correct} out of ${visible.length} (${pct}%)</strong> on this set!`;
+        const bannerRetry = document.getElementById('banner-retry-btn');
+        if (correct < visible.length) {
+          bannerRetry.classList.remove('hidden');
+        } else {
+          bannerRetry.classList.add('hidden');
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Update filter tab button styles and metadata text
+    function updateFilterUI() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isMatch = btn.dataset.filter === state.filter;
+        if (isMatch) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+
+      const metaMap = {
+        all: 'Showing all <strong>30 questions</strong> across Worksheets 8, 9, and 10 (includes 9 overlapping Turtle questions across Worksheets 8 & 9).',
+        unique: 'Showing <strong>21 unique questions</strong> (deduplicated across Worksheets 8 & 9, while preserving both official key answers for the window-open question).',
+        ws8: '<strong>Worksheet 8</strong> (11/10/2026) — Unit 2: Python Programming Basics (Turtle Graphics, Loops & Appearance).',
+        ws9: '<strong>Worksheet 9</strong> (18/10/2026) — Unit 2: Drawing with Python (Turtle Commands, Shapes & Console Input).',
+        ws10: '<strong>Worksheet 10</strong> (25/10/2026) — Unit 2, Lesson 5: Python Libraries, HTTP Methods, Status Codes & APIs.',
+        missed: 'Showing only the <strong>questions you missed</strong> so you can review and master them.'
+      };
+
+      const visible = getFilteredQuestions();
+      document.getElementById('worksheet-meta-text').innerHTML = metaMap[state.filter] || '';
+      document.getElementById('visible-count-badge').textContent = `${visible.length} item${visible.length === 1 ? '' : 's'} displayed`;
+    }
+
+    // Render Practice Quiz cards
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const visible = getFilteredQuestions();
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+            <div class="text-3xl">🎉</div>
+            <h3 class="text-lg font-bold text-slate-800">No missed questions right now!</h3>
+            <p class="text-sm text-slate-500">Great job! Switch back to another worksheet tab to keep practicing.</p>
+            <button onclick="setFilter('all')" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold">
+              View All Questions
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visible.map((q, idx) => {
+        const userChoice = state.userAnswers[q.id];
+        const isAnswered = userChoice !== undefined;
+        const showFeedback = isAnswered || state.revealAll;
+        const isUserCorrect = userChoice === q.correctIndex;
+
+        // Card border accent based on state
+        let cardBorder = 'border-slate-200';
+        if (isAnswered) {
+          cardBorder = isUserCorrect ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-rose-300 ring-1 ring-rose-100';
+        } else if (state.revealAll) {
+          cardBorder = 'border-amber-300';
+        }
+
+        const badgeColor =
+          q.worksheet === 'ws8' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+          q.worksheet === 'ws9' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+          'bg-amber-50 text-amber-800 border-amber-200';
+
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const letter = q.optionLetters[optIdx];
+          let btnClasses = 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800';
+          let badgeClasses = 'bg-slate-100 text-slate-600 border-slate-200';
+          let statusIcon = '';
+
+          if (showFeedback) {
+            if (optIdx === q.correctIndex) {
+              btnClasses = 'border-emerald-500 bg-emerald-50/90 text-emerald-950 font-semibold';
+              badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<span class="ml-auto text-emerald-600 font-bold text-sm">✓ Correct</span>';
+            } else if (isAnswered && optIdx === userChoice) {
+              btnClasses = 'border-rose-500 bg-rose-50/90 text-rose-950';
+              badgeClasses = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<span class="ml-auto text-rose-600 font-bold text-sm">✕ Your Answer</span>';
+            } else {
+              btnClasses = 'border-slate-200 bg-slate-50/60 text-slate-400';
+              badgeClasses = 'bg-slate-100 text-slate-400 border-slate-200';
+            }
+          }
+
+          return `
+            <button
+              onclick="selectAnswer('${q.id}', ${optIdx})"
+              class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center gap-3 active:scale-[0.99] ${btnClasses}"
+            >
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 ${badgeClasses}">
+                ${letter}
+              </span>
+              <span class="text-sm sm:text-base leading-snug">${escapeHtml(optText)}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white rounded-2xl border ${cardBorder} p-5 sm:p-6 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-lg">
+                  #${idx + 1}
+                </span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${badgeColor}">
+                  ${q.worksheetLabel} • Q${q.qNum}
+                </span>
+                <span class="text-xs text-slate-400 font-medium hidden sm:inline">
+                  ${q.topic}
+                </span>
+              </div>
+              ${isAnswered ? `
+                <button onclick="clearSingleAnswer('${q.id}')" class="text-xs text-slate-400 hover:text-slate-700 underline">
+                  Clear choice
+                </button>
+              ` : ''}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-4">
+              ${escapeHtml(q.question)}
+            </h3>
+
+            <div class="grid grid-cols-1 ${q.options.length === 2 ? 'sm:grid-cols-2' : 'md:grid-cols-2'} gap-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${showFeedback ? `
+              <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5">💡</span>
+                <div>
+                  <span class="font-bold text-navy-900">Explanation:</span>
+                  ${escapeHtml(q.explanation)}
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Flashcard View
+    function renderFlashcard() {
+      const visible = getFilteredQuestions();
+      if (visible.length === 0) return;
+
+      if (state.fcIndex >= visible.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = visible.length - 1;
+
+      const q = visible[state.fcIndex];
+      document.getElementById('fc-counter').textContent = `Card ${state.fcIndex + 1} of ${visible.length}`;
+      document.getElementById('fc-worksheet-tag').textContent = `${q.worksheetLabel} • Q${q.qNum}`;
+      document.getElementById('fc-front-text').textContent = q.question;
+
+      const optList = q.options.map((o, i) => `${q.optionLetters[i]}. ${o}`).join('   •   ');
+      document.getElementById('fc-front-options').textContent = optList;
+
+      const correctLetter = q.optionLetters[q.correctIndex];
+      const correctText = q.options[q.correctIndex];
+      document.getElementById('fc-back-answer').textContent = `${correctLetter}. ${correctText}`;
+      document.getElementById('fc-back-explanation').textContent = q.explanation;
+
+      const inner = document.getElementById('fc-inner');
+      if (state.fcFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function flipFlashcard() {
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      state.fcFlipped = false;
+      state.fcIndex++;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      state.fcFlipped = false;
+      state.fcIndex--;
+      renderFlashcard();
+    }
+
+    // User interaction handlers
+    function selectAnswer(questionId, optionIndex) {
+      state.userAnswers[questionId] = optionIndex;
+      saveState();
+      renderAll();
+    }
+
+    function clearSingleAnswer(questionId) {
+      delete state.userAnswers[questionId];
+      saveState();
+      renderAll();
+    }
+
+    function setFilter(filterKey) {
+      state.filter = filterKey;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderAll();
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      const quizBtn = document.getElementById('mode-quiz-btn');
+      const fcBtn = document.getElementById('mode-flashcard-btn');
+      const quizSec = document.getElementById('quiz-container');
+      const fcSec = document.getElementById('flashcard-container');
+      const revealBtn = document.getElementById('reveal-all-btn');
+
+      if (newMode === 'quiz') {
+        quizBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition';
+        fcBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition';
+        quizSec.classList.remove('hidden');
+        fcSec.classList.add('hidden');
+        revealBtn.classList.remove('hidden');
+      } else {
+        fcBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition';
+        quizBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition';
+        fcSec.classList.remove('hidden');
+        quizSec.classList.add('hidden');
+        revealBtn.classList.add('hidden');
+      }
+      renderAll();
+    }
+
+    function toggleRevealAll() {
+      state.revealAll = !state.revealAll;
+      const btn = document.getElementById('reveal-all-btn');
+      if (state.revealAll) {
+        btn.textContent = 'Hide Answer Key';
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-navy-950 border border-amber-500 shadow-sm transition';
+      } else {
+        btn.textContent = 'Show Answer Key';
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition';
+      }
+      renderQuiz();
+    }
+
+    function retryIncorrect() {
+      // Clear only wrong answers and switch to missed filter
+      Object.keys(state.userAnswers).forEach(qId => {
+        const q = QUESTIONS.find(item => item.id === qId);
+        if (q && state.userAnswers[qId] !== q.correctIndex) {
+          delete state.userAnswers[qId];
+        }
+      });
+      saveState();
+      state.filter = 'all';
+      renderAll();
+    }
+
+    function resetProgress() {
+      state.userAnswers = {};
+      state.revealAll = false;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      const btn = document.getElementById('reveal-all-btn');
+      btn.textContent = 'Show Answer Key';
+      btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition';
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      updateFilterUI();
+      updateScoreboard();
+      if (state.mode === 'quiz') {
+        renderQuiz();
+      } else {
+        renderFlashcard();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ================= INTERACTIVE PYTHON TURTLE SIMULATOR =================
+    const penPalette = ['#0a192f', '#e11d48', '#2563eb', '#059669', '#d97706', '#7c3aed'];
+    let turtleSim = {
+      x: 0,
+      y: 0,
+      angleDeg: 0, // 0 = facing right (east)
+      visible: true,
+      colorIdx: 0,
+      segments: [] // { x1, y1, x2, y2, color }
+    };
+
+    function toggleTurtleLab() {
+      const body = document.getElementById('turtle-lab-body');
+      const chev = document.getElementById('turtle-lab-chevron');
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        chev.textContent = 'Close Lab ▲';
+        resizeAndDrawTurtle();
+      } else {
+        body.classList.add('hidden');
+        chev.textContent = 'Open Lab ▼';
+      }
+    }
+
+    function resetTurtleCanvas() {
+      const canvas = document.getElementById('turtle-canvas');
+      turtleSim.x = canvas.width / 2;
+      turtleSim.y = canvas.height / 2;
+      turtleSim.angleDeg = 0;
+      turtleSim.visible = true;
+      turtleSim.segments = [];
+      document.getElementById('turtle-last-cmd').textContent = '# turtle.reset() — screen cleared';
+      updateTurtleStatusBadge();
+      drawTurtleScene();
+    }
+
+    function updateTurtleStatusBadge() {
+      const color = penPalette[turtleSim.colorIdx];
+      const visText = turtleSim.visible ? 'Visible' : 'Hidden';
+      document.getElementById('turtle-status-badge').textContent = `${visText} • Pen: ${color}`;
+    }
+
+    function runTurtleCmd(cmd) {
+      const canvas = document.getElementById('turtle-canvas');
+      if (turtleSim.x === 0 && turtleSim.y === 0) {
+        turtleSim.x = canvas.width / 2;
+        turtleSim.y = canvas.height / 2;
+      }
+
+      const logEl = document.getElementById('turtle-last-cmd');
+
+      if (cmd === 'forward') {
+        const rad = (turtleSim.angleDeg * Math.PI) / 180;
+        const nx = Math.max(20, Math.min(canvas.width - 20, turtleSim.x + Math.cos(rad) * 50));
+        const ny = Math.max(20, Math.min(canvas.height - 20, turtleSim.y - Math.sin(rad) * 50));
+        turtleSim.segments.push({
+          x1: turtleSim.x,
+          y1: turtleSim.y,
+          x2: nx,
+          y2: ny,
+          color: penPalette[turtleSim.colorIdx]
+        });
+        turtleSim.x = nx;
+        turtleSim.y = ny;
+        logEl.textContent = 't.forward(50)  # moves forward 50 units';
+      } else if (cmd === 'left') {
+        turtleSim.angleDeg = (turtleSim.angleDeg + 90) % 360;
+        logEl.textContent = 't.left(90)     # rotates left 90°';
+      } else if (cmd === 'circle') {
+        // Approximate a circle using 36 short segments
+        const radius = 35;
+        const steps = 36;
+        const stepLen = (2 * Math.PI * radius) / steps;
+        const turnAngle = 360 / steps;
+        for (let i = 0; i < steps; i++) {
+          const rad = (turtleSim.angleDeg * Math.PI) / 180;
+          const nx = turtleSim.x + Math.cos(rad) * stepLen;
+          const ny = turtleSim.y - Math.sin(rad) * stepLen;
+          turtleSim.segments.push({
+            x1: turtleSim.x,
+            y1: turtleSim.y,
+            x2: nx,
+            y2: ny,
+            color: penPalette[turtleSim.colorIdx]
+          });
+          turtleSim.x = nx;
+          turtleSim.y = ny;
+          turtleSim.angleDeg = (turtleSim.angleDeg + turnAngle) % 360;
+        }
+        logEl.textContent = 't.circle(35)   # draws circle of radius 35';
+      } else if (cmd === 'square') {
+        for (let i = 0; i < 4; i++) {
+          const rad = (turtleSim.angleDeg * Math.PI) / 180;
+          const nx = Math.max(20, Math.min(canvas.width - 20, turtleSim.x + Math.cos(rad) * 65));
+          const ny = Math.max(20, Math.min(canvas.height - 20, turtleSim.y - Math.sin(rad) * 65));
+          turtleSim.segments.push({
+            x1: turtleSim.x,
+            y1: turtleSim.y,
+            x2: nx,
+            y2: ny,
+            color: penPalette[turtleSim.colorIdx]
+          });
+          turtleSim.x = nx;
+          turtleSim.y = ny;
+          turtleSim.angleDeg = (turtleSim.angleDeg + 90) % 360;
+        }
+        logEl.textContent = 'for _ in range(4): t.forward(65); t.left(90)';
+      } else if (cmd === 'pencolor') {
+        turtleSim.colorIdx = (turtleSim.colorIdx + 1) % penPalette.length;
+        logEl.textContent = `t.pencolor("${penPalette[turtleSim.colorIdx]}")`;
+      } else if (cmd === 'toggleTurtle') {
+        turtleSim.visible = !turtleSim.visible;
+        logEl.textContent = turtleSim.visible ? 't.showturtle() # cursor visible' : 't.hideturtle() # cursor hidden';
+      }
+
+      updateTurtleStatusBadge();
+      drawTurtleScene();
+    }
+
+    function drawTurtleScene() {
+      const canvas = document.getElementById('turtle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle coordinate grid
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < canvas.width; gx += 25) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, canvas.height);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy < canvas.height; gy += 25) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(canvas.width, gy);
+        ctx.stroke();
+      }
+
+      // Drawn lines
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      turtleSim.segments.forEach(seg => {
+        ctx.strokeStyle = seg.color;
+        ctx.beginPath();
+        ctx.moveTo(seg.x1, seg.y1);
+        ctx.lineTo(seg.x2, seg.y2);
+        ctx.stroke();
+      });
+
+      // Turtle icon if visible
+      if (turtleSim.visible) {
+        ctx.save();
+        ctx.translate(turtleSim.x, turtleSim.y);
+        ctx.rotate((-turtleSim.angleDeg * Math.PI) / 180);
+
+        // Turtle shell
+        ctx.fillStyle = '#10b981';
+        ctx.strokeStyle = '#065f46';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Turtle head pointing along +X
+        ctx.fillStyle = '#059669';
+        ctx.beginPath();
+        ctx.arc(12, 0, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function resizeAndDrawTurtle() {
+      const canvas = document.getElementById('turtle-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const wasUninitialized = turtleSim.x === 0 && turtleSim.y === 0;
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        if (wasUninitialized) {
+          turtleSim.x = canvas.width / 2;
+          turtleSim.y = canvas.height / 2;
+        }
+        drawTurtleScene();
+      }
+    }
+
+    window.addEventListener('resize', resizeAndDrawTurtle);
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
